@@ -1,41 +1,76 @@
-const grid = document.getElementById('product-grid');
-const stats = document.getElementById('stats');
+let allProducts = [];
+let currentPage = 1;
+const itemsPerPage = 10; 
 
-const init = async () => {
+const tableBody = document.getElementById('inventory-body');
+const itemCount = document.getElementById('item-count');
+const pageNumbersContainer = document.getElementById('page-numbers-container');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+
+const fetchInventory = async () => {
     try {
         const response = await fetch('https://fakestoreapi.com/products');
-        if (!response.ok) throw new Error("API Connection Failed");
-        
-        const products = await response.json();
-        
-        
-        stats.innerText = `Displaying ${products.length} Products`;
-        
-        renderCards(products);
+        allProducts = await response.json();
+        updateUI();
     } catch (err) {
-        grid.innerHTML = `<div class="error">Something went wrong: ${err.message}</div>`;
+        tableBody.innerHTML = `<tr><td colspan="5">Error: ${err.message}</td></tr>`;
     }
 };
 
-const renderCards = (items) => {
-    grid.innerHTML = items.map(item => {
+const updateUI = () => {
+    const totalPages = Math.ceil(allProducts.length / itemsPerPage);
     
-        const { title, image, price, category, id } = item;
-        
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const currentItems = allProducts.slice(start, end);
+
+    renderTable(currentItems);
+    renderPaginationButtons(totalPages);
+
+    const firstItem = start + 1;
+    const lastItem = Math.min(end, allProducts.length);
+    itemCount.innerText = `Showing ${firstItem}-${lastItem} of ${allProducts.length} products`;
+    
+    prevBtn.disabled = (currentPage === 1);
+    nextBtn.disabled = (currentPage === totalPages);
+};
+
+const renderTable = (data) => {
+    tableBody.innerHTML = data.map((item, index) => {
+        const displayID = ((currentPage - 1) * itemsPerPage) + (index + 1);
         return `
-            <article class="product-card">
-                <span class="category-tag">${category}</span>
-                <div class="image-wrapper">
-                    <img src="${image}" alt="${title}" loading="lazy">
-                </div>
-                <h3>${title.length > 45 ? title.slice(0, 45) + '...' : title}</h3>
-                <div class="price-row">
-                    <span class="price">$${price}</span>
-                    <button class="buy-btn" onclick="alert('Item ${id} added!')">Add</button>
-                </div>
-            </article>
+            <tr>
+                <td><strong>${displayID}</strong></td>
+                <td><img src="${item.image}" class="prod-img"></td>
+                <td>${item.title.substring(0, 50)}...</td>
+                <td>${item.category}</td>
+                <td class="text-right price-cell">$${item.price.toFixed(2)}</td>
+            </tr>
         `;
     }).join('');
 };
 
-init();
+const renderPaginationButtons = (totalPages) => {
+    pageNumbersContainer.innerHTML = ''; 
+    for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.innerText = i;
+        btn.classList.add('number-btn');
+        if (i === currentPage) btn.classList.add('active');
+
+        btn.onclick = () => {
+            currentPage = i;
+            updateUI();
+        };
+        pageNumbersContainer.appendChild(btn);
+    }
+};
+
+prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; updateUI(); } };
+nextBtn.onclick = () => { 
+    const totalPages = Math.ceil(allProducts.length / itemsPerPage);
+    if (currentPage < totalPages) { currentPage++; updateUI(); } 
+};
+
+fetchInventory();

@@ -3,19 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Storefront Dashboard</title>
+    <title>Inventory Admin | Client View</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="dashboard">
-        <header class="top-bar">
-            <h1>Product Catalog</h1>
-            <div id="stats" class="stats">Loading items...</div>
+    <div class="admin-container">
+        <header>
+            <div>
+                <h1>Product Inventory</h1>
+                <p id="item-count">Loading data...</p>
+            </div>
+            <button class="refresh-btn" onclick="location.reload()">Refresh Data</button>
         </header>
 
-        <main id="product-grid" class="grid-container">
-            </main>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Preview</th>
+                        <th>Product Title</th>
+                        <th>Category</th>
+                        <th class="text-right">Price</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-footer">
+            <button id="prev-btn" class="nav-btn">Previous</button>
+            
+            <div id="page-numbers-container" class="page-numbers-list"></div>
+            
+            <button id="next-btn" class="nav-btn">Next</button>
+        </div>
     </div>
 
     <script type="module" src="script.js"></script>
