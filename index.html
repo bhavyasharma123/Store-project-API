@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory Admin | Client View</title>
+    <title>Complete Store Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <div class="admin-container">
         <header>
-            <div>
-                <h1>Product Inventory</h1>
-                <p id="item-count">Loading data...</p>
+            <div class="title-group">
+                <h1>Full Product Catalog</h1>
+                <p id="item-count">Connecting to API...</p>
             </div>
-            <button class="refresh-btn" onclick="location.reload()">Refresh Data</button>
         </header>
 
         <div class="table-wrapper">
@@ -24,24 +22,22 @@
                         <th>#</th>
                         <th>Preview</th>
                         <th>Product Title</th>
+                        <th>Description</th>
                         <th>Category</th>
+                        <th>Rating</th>
                         <th class="text-right">Price</th>
                     </tr>
                 </thead>
-                <tbody id="inventory-body">
-                    </tbody>
+                <tbody id="inventory-body"></tbody>
             </table>
         </div>
 
         <div class="pagination-footer">
             <button id="prev-btn" class="nav-btn">Previous</button>
-            
             <div id="page-numbers-container" class="page-numbers-list"></div>
-            
             <button id="next-btn" class="nav-btn">Next</button>
         </div>
     </div>
-
     <script type="module" src="script.js"></script>
 </body>
 </html>
